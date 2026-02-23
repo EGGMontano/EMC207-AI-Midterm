@@ -1,40 +1,34 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    public GameObject Player; 
-    public GameObject youLose;
-    public GameObject youWin;
+    public GameObject player; // Reference to the player GameObject
+    public GameObject youLoseCanvas; // Reference to the You Lose Canvas
+    public GameObject youWinCanvas; // Reference to the You Win Canvas
 
     void Update()
     {
-        CheckGameStatus();
-    }
-
-    private void CheckGameStatus()
-    {
-        // Check if player is destroyed
-        if (Player == null)
-        {
-            ShowLoseCanvas();
-        }
-
         // Check if there are no enemies left
         if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
         {
             ShowWinCanvas();
         }
+        else
+        {
+            ShowLoseCanvas();
+        }
     }
 
     private void ShowLoseCanvas()
     {
-        youLose.SetActive(true);  // Show You Lose Canvas
-        Time.timeScale = 0; // Optionally pause the game
+        Debug.Log("You Lose");
     }
 
     private void ShowWinCanvas()
     {
-        youWin.SetActive(true); // Show You Win Canvas
-        Time.timeScale = 0; // Optionally pause the game
+        Debug.Log("You Win");
     }
 }
