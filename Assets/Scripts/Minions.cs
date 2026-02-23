@@ -37,14 +37,14 @@ public class Minion : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            Debug.Log("Player hit minion!");
+            //Debug.Log("Player hit minion!");
             meshRenderer.material.color = Color.green;
             target = collision.transform; // Set the target to follow
             navMeshAgent.SetDestination(target.position); // Start following
         }
         else if (collision.gameObject.CompareTag("Enemy"))
         {
-            Debug.Log("Enemy hit minion!");
+            //Debug.Log("Enemy hit minion!");
             meshRenderer.material.color = Color.red;
             target = collision.transform; // Set the target to follow
             navMeshAgent.SetDestination(target.position); // Start following

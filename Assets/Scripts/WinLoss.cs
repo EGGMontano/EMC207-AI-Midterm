@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public class GameManager : MonoBehaviour
+public class WinLoss : MonoBehaviour
 {
     public GameObject player; // Reference to the player GameObject
-    public GameObject youLoseCanvas; // Reference to the You Lose Canvas
-    public GameObject youWinCanvas; // Reference to the You Win Canvas
 
     void Update()
     {
@@ -16,15 +14,6 @@ public class GameManager : MonoBehaviour
         {
             ShowWinCanvas();
         }
-        else
-        {
-            ShowLoseCanvas();
-        }
-    }
-
-    private void ShowLoseCanvas()
-    {
-        Debug.Log("You Lose");
     }
 
     private void ShowWinCanvas()

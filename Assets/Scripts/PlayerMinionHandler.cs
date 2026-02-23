@@ -6,6 +6,6 @@ public class PlayerMinionHandler : MonoBehaviour
     public void AddMinions(int amount)
     {
         MinionCount += amount;
-        Debug.Log("Minions added. Current count: " + MinionCount);
+        //Debug.Log("Minions added. Current count: " + MinionCount);
     }
 }

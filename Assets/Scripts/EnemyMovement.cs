@@ -38,11 +38,11 @@ public class EnemyMovement : MonoBehaviour
             Vector3 spawnPosition = transform.position + new Vector3(0, 0.5f, 0); // Adjust height if necessary
             GameObject newMinion = Instantiate(MinionPrefab, spawnPosition, Quaternion.identity);
             MinionsCount++; // Increment the enemy's minion count
-            Debug.Log("Collected a minion! Current count: " + MinionsCount);
+            //Debug.Log("Collected a minion! Current count: " + MinionsCount);
         }
         else
         {
-            Debug.LogError("MinionPrefab is not assigned.");
+            //Debug.LogError("MinionPrefab is not assigned.");
         }
     }
 
@@ -50,6 +50,24 @@ public class EnemyMovement : MonoBehaviour
     {
         // Move towards the player
         agent.SetDestination(Player.position);
-        Debug.Log("Hunting the player...");
+        //Debug.Log("Hunting the player...");
+    }
+
+    //void OnCollisionEnter(Collision collision)
+    //{
+    //    if (collision.gameObject.CompareTag("Player"))
+    //    {
+    //        Debug.Log("Game Over!");
+    //    }
+    //}
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            // Destroy the enemy game object
+            Destroy(gameObject);
+            Debug.Log("Enemy destroyed upon player collision!");
+        }
     }
 }
